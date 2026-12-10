@@ -8,4 +8,4 @@
 #include "favicon_greenico.h"
 #include "indexhtml.h"
 
-#endif // __GAVEL_DHCP_WEBPAGE_ALL_H 
+#endif // __GAVEL_DHCP_WEBPAGE_ALL_H
