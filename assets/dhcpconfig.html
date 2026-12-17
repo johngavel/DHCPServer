@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Import the JS modules -->
     <script type="module" src="/js/main.js"></script>
-    <script type="module" src="js/datatable.js"></script>
+    <script type="module" src="/js/datatable.js"></script>
     <script type="module" src="/js/dhcptable.js"></script>
     <script type="module" src="/js/dhcpconfig.js"></script>
     <link rel="stylesheet" href="/style/style.css">
@@ -14,55 +14,88 @@
     <!-- Use the custom elements -->
     <my-header></my-header>
     <main class="container">
-      <!-- Your main page content goes here -->
-      <config-card title="Configuration">
-        <element-group legend="Lease Time (s)">
+      <config-card title="Pool Settings">
+        <element-group legend="Lease Time">
           <form id="leaseTimeForm" novalidate>
-            <input type="text" id="leaseTimeInput" placeholder="e.g., 86400 (seconds)" class="text mono" />
-            <button type="submit" class="button buttonOK">Lease Time</button>
-            <br>
-            Changing the lease time requires YOU
-            <br>
-            to reboot everything for the new lease time.
+            <div class="row">
+              <div class="field">
+                <div class="label">Duration (seconds)</div>
+                <input type="text" inputmode="numeric" id="leaseTimeInput" placeholder="e.g., 86400" class="text mono" />
+              </div>
+              <div class="field">
+                <div class="label">&nbsp;</div>
+                <button type="submit" class="button buttonOK">Save Lease Time</button>
+              </div>
+            </div>
+            <small>Note: Clients must be rebooted to pick up a new lease time.</small>
           </form>
         </element-group>
-        <element-group legend="Range IP Addresses">
+        <element-group legend="IP Address Range">
           <form id="rangeForm" novalidate>
-            <input type="text" id="startInput" placeholder="e.g., 101" class="text mono" />
-            <label for="lastInput" class="form-label">-</label>
-            <input type="text" id="lastInput" placeholder="e.g., 200" class="text mono" />
-            <button type="submit" class="button buttonOK">Range IP</button>
-            <br>
-            Availability (Max Range is 100)
+            <div class="row">
+              <div class="field">
+                <div class="label">Start</div>
+                <input type="text" inputmode="numeric" id="startInput" placeholder="e.g., 101" class="text mono" />
+              </div>
+              <div class="field">
+                <div class="label">End</div>
+                <input type="text" inputmode="numeric" id="lastInput" placeholder="e.g., 200" class="text mono" />
+              </div>
+              <div class="next-row" style="display: flex; justify-content: center;">
+                <button type="submit" class="button buttonOK">Set Range</button>
+              </div>
+            </div>
+            <small>Availability (Max Range is 100)</small>
           </form>
         </element-group>
-        <element-group legend="Move IP Addresses">
+      </config-card>
+      <config-card title="Lease Management">
+        <element-group legend="Move IP Address">
           <form id="moveForm" novalidate>
-            <label for="moveFromInput" class="form-label">Move:</label>
-            <input type="text" id="moveFromInput" placeholder="e.g., 101" class="text mono" />
-            <label for="moveToInput" class="form-label">To:</label>
-            <input type="text" id="moveToInput" placeholder="e.g., 102" class="text mono" />
-            <button type="submit" class="button buttonOK">Move IP</button>
+            <div class="row">
+              <div class="field">
+                <div class="label">From</div>
+                <input type="text" inputmode="numeric" id="moveFromInput" placeholder="e.g., 101" class="text mono" />
+              </div>
+              <div class="field">
+                <div class="label">To</div>
+                <input type="text" inputmode="numeric" id="moveToInput" placeholder="e.g., 102" class="text mono" />
+              </div>
+              <div class="next-row" style="display: flex; justify-content: center;">
+                <button type="submit" class="button buttonOK">Move IP</button>
+              </div>
+            </div>
           </form>
         </element-group>
         <element-group legend="Delete IP Address">
           <form id="deleteForm" novalidate>
-            <input type="text" id="deleteInput" placeholder="e.g., 101" class="text mono" />
-            <button type="submit" class="button buttonWarn">Delete IP</button>
+            <div class="row">
+              <div class="field">
+                <div class="label">IP Suffix</div>
+                <input type="text" inputmode="numeric" id="deleteInput" placeholder="e.g., 101" class="text mono" />
+              </div>
+              <div class="field">
+                <div class="label">&nbsp;</div>
+                <button type="submit" class="button buttonWarn">Delete IP</button>
+              </div>
+            </div>
           </form>
         </element-group>
-        <element-group legend="Delete All IP Address">
+        <element-group legend="Delete All IP Addresses">
           <form id="deleteAllForm" novalidate>
-            <button type="submit" class="button buttonError">Delete All</button>
+            <div style="display: flex; justify-content: center;">
+              <button type="submit" class="button buttonError">Delete All</button>
+            </div>
           </form>
         </element-group>
       </config-card>
       <config-card title="DHCP Server">
         <dhcp-table></dhcp-table>
-        <element-group>
-          <back-button link="/index.html" color="backward">Cancel</back-button>
-        </element-group>
       </config-card>
+      <config-card>
+        <back-button link="/index.html" color="backward">Back</back-button>
+      </config-card>
+      <div id="msg" class="msg" role="alert" aria-live="polite"></div>
     </main>
     <my-footer></my-footer>
   </body>
